@@ -48,3 +48,27 @@ These summaries describe anonymized implementation experience. All examples are 
 **Skills:** UI Builder, workspace configuration, reference relationships, reporting, filter conditions and release management.
 
 **Illustrative validation:** Select and clear each filter, check combined conditions and empty results, verify related-record mappings, and test with representative non-admin roles. Compare behavior across environments before release.
+
+### 05 — Document automation and cross-environment add-in troubleshooting
+
+**Challenge:** Business users need reusable document templates, but an authoring add-in that works in one environment may fail in another because deployment and authentication settings differ.
+
+**Approach:** Worked with ServiceNow Document Designer and Microsoft 365 add-in deployment. Created an environment-specific manifest and coordinated its upload through the Microsoft 365 administration process. Verified functionality in development and investigated HTTP response and single sign-on failures in acceptance testing. The acceptance environment issue was subsequently resolved with assistance from the Microsoft 365 administrator.
+
+**Illustrative design:** Maintain environment-specific manifest configuration, validate the service endpoint and authentication prerequisites, and separate document template configuration from add-in deployment. Use synthetic records to verify that template fields resolve correctly without exposing business data.
+
+**Skills:** Document Designer, Microsoft 365 add-in configuration, document templates, authentication troubleshooting and cross-team coordination.
+
+**Illustrative validation:** Confirm the add-in loads for an authorized test user, opens the intended environment, retrieves permitted template data and generates a document with expected field values. Check authentication failures separately from template rendering failures.
+
+### 06 — Update set dependency and batch deployment troubleshooting
+
+**Challenge:** A batch deployment can appear complete even when dependent child update sets have not been committed, leaving acceptance testing with incomplete configuration.
+
+**Approach:** Investigated an acceptance-testing failure associated with missing child update set commits during a batch migration. Identified the incomplete deployment and coordinated manual commits of the required update sets. This work involved checking deployment state rather than assuming that a failed functional test necessarily indicated a defect in the original implementation.
+
+**Illustrative design:** Before promotion, inventory the parent and child update sets, check preview results and dependencies, and review conflicts against the target environment. After committing, reconcile the expected configuration inventory with the actual committed sets. Treat conflict resolution and any backout decision as controlled release activities.
+
+**Skills:** Update Sets, batch migration, dependency analysis, preview and commit troubleshooting, acceptance testing and release coordination.
+
+**Illustrative validation:** In a non-production environment, verify all expected child sets are committed, inspect the affected configuration records, rerun the original failing scenario and document any remaining discrepancies before requesting sign-off.
