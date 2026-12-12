@@ -72,3 +72,28 @@ These summaries describe anonymized implementation experience. All examples are 
 **Skills:** Update Sets, batch migration, dependency analysis, preview and commit troubleshooting, acceptance testing and release coordination.
 
 **Illustrative validation:** In a non-production environment, verify all expected child sets are committed, inspect the affected configuration records, rerun the original failing scenario and document any remaining discrepancies before requesting sign-off.
+
+
+### 07 — Reassessment date protection after closure
+
+**Challenge:** A completed risk assessment should retain its established reassessment schedule when users subsequently add comments or work notes. An intentional date override is a separate business operation and must remain available where authorized.
+
+**Approach:** Investigated the reported date recalculation defect by reviewing assessment Business Rules, testing ordinary record updates, and examining the existing date override behavior. Observed that adding a work note did not reproduce the date change in the tested development scenario. Reviewed possible rule changes and reverted exploratory changes while narrowing the problem. Development completion was reported, but the final implementation and acceptance outcome are not independently established here.
+
+**Illustrative design:** Trace every writer of the scheduling field, including asynchronous automation and related-record updates. Restrict automatic recalculation to the relevant lifecycle transition or genuine scheduling-input change, rather than every update to a closed record. Preserve the existing authorized override path and its justification requirements. Avoid disabling unrelated workflows as a blanket workaround.
+
+**Skills:** Business Rule analysis, journal fields, change detection, lifecycle conditions, defect reproduction and regression testing.
+
+**Illustrative validation:** Close a synthetic assessment and record its scheduled date. Add a comment and a work note in separate transactions, then verify the date remains stable after asynchronous processing. Test an authorized override, a legitimate closure transition and unrelated field updates independently.
+
+### 08 — Out-of-box configuration alignment and migration
+
+**Challenge:** Long-lived platform customizations can complicate adoption of standard capabilities. Moving toward out-of-box behavior requires distinguishing intentional business extensions from obsolete or conflicting configuration.
+
+**Approach:** Worked on migrating configuration from a laboratory environment into development, reviewing skipped records and addressing migration issues, including plugin repair. Prepared documentation describing configuration restored toward the standard baseline and customizations retained. This describes development-stage migration and investigation, not a claim of completed production rollout.
+
+**Illustrative design:** Inventory affected configuration records and dependencies, compare the target version with the standard baseline, and classify differences as retain, revert or reconcile. Review each skipped record before deciding whether to accept the incoming version or preserve a justified local change. Record the rationale and validate dependent workflows before promoting the changes.
+
+**Skills:** Platform configuration, out-of-box alignment, update set preview, skipped-record analysis, plugin troubleshooting and technical documentation.
+
+**Illustrative validation:** Verify required plugins and dependencies in a non-production environment, compare selected configuration against the intended baseline, exercise both standard workflows and retained extensions, and document unresolved conflicts before release approval.
