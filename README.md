@@ -97,3 +97,27 @@ These summaries describe anonymized implementation experience. All examples are 
 **Skills:** Platform configuration, out-of-box alignment, update set preview, skipped-record analysis, plugin troubleshooting and technical documentation.
 
 **Illustrative validation:** Verify required plugins and dependencies in a non-production environment, compare selected configuration against the intended baseline, exercise both standard workflows and retained extensions, and document unresolved conflicts before release approval.
+
+### 09 — Related-list visibility and access control troubleshooting
+
+**Challenge:** Users need to inspect questionnaire relationships from a control objective, but a related list that is visible in development may be absent in acceptance testing.
+
+**Approach:** Investigated the missing questionnaire-related list on control objective records and compared behavior across environments. The acceptance-testing issue was identified as an access-control discrepancy and resolved by a team member. The contribution described here is investigation and coordination, not authorship of the final ACL change.
+
+**Illustrative design:** First establish whether the relationship is configured and whether matching records exist. Then distinguish form or workspace presentation from record and field authorization. Compare the effective permissions of a representative authorized user across environments, including permissions on the relationship and referenced records. Apply only the minimum access required; do not grant broad administrative privileges to restore visibility.
+
+**Skills:** ACL troubleshooting, related lists, reference relationships, role-based access, environment comparison and acceptance testing.
+
+**Illustrative validation:** Use synthetic control and questionnaire records. Confirm that an authorized user can view the intended relationships, an unauthorized user cannot retrieve restricted data through either the interface or direct record access, and existing permissions remain intact.
+
+### 10 — Risk scoring investigation during standard capability adoption
+
+**Challenge:** A risk-management implementation can display an unexpected default risk rating or fail to propagate a calculated rating from an underlying risk component to its parent record.
+
+**Approach:** Participated in investigating standard element risk scoring and parent risk rating updates. Reviewed the scoring configuration and identified a customized scoring Script Include as a candidate for further analysis, without establishing that it caused the defect. Collaborated with the team during troubleshooting and subsequent vendor-assisted remediation. Testing was still in progress in the last recorded update; final resolution and production deployment are not asserted.
+
+**Illustrative design:** Trace the calculation and aggregation paths separately. With synthetic inputs, verify the component score, applicable rating thresholds, triggering conditions and parent aggregation. Compare customized scoring logic against the applicable standard baseline in a controlled environment. Distinguish a missing recalculation trigger from a calculation that runs but produces an incorrect result. Avoid reverting custom logic without reviewing its dependencies and intended behavior.
+
+**Skills:** Script Include analysis, risk scoring, configuration comparison, root-cause investigation, standard platform functionality and technical collaboration.
+
+**Illustrative validation:** Create synthetic parent and component records with known scoring inputs. Exercise initial calculation, changes to component inputs and subsequent parent aggregation. Check expected ratings against the configured thresholds and allow asynchronous processing to finish before evaluating the result. Record discrepancies and repeat the scenarios after any approved remediation.
