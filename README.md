@@ -121,3 +121,28 @@ These summaries describe anonymized implementation experience. All examples are 
 **Skills:** Script Include analysis, risk scoring, configuration comparison, root-cause investigation, standard platform functionality and technical collaboration.
 
 **Illustrative validation:** Create synthetic parent and component records with known scoring inputs. Exercise initial calculation, changes to component inputs and subsequent parent aggregation. Check expected ratings against the configured thresholds and allow asynchronous processing to finish before evaluating the result. Record discrepancies and repeat the scenarios after any approved remediation.
+
+
+### 11 — Demand intake and approval automation
+
+**Challenge:** Portfolio teams need a consistent way to capture proposed work and route it for review without relying on informal requests or manually tracking approval decisions.
+
+**Approach:** Built demand intake and approval workflows in ServiceNow Strategic Portfolio Management using Record Producers, Flow Designer and custom business logic. Also worked on portfolio reporting and dashboards. This describes implementation experience; no quantified efficiency improvement or specific production rollout is asserted.
+
+**Illustrative design:** Use a Record Producer to capture a synthetic demand's business objective, expected benefit and requested delivery window. Map inputs to the demand record, validate mandatory information on the server, and trigger a flow to route the request to the appropriate reviewer. Keep approval decisions separate from demand prioritization and restrict access according to the user's role.
+
+**Skills:** SPM, Record Producers, Flow Designer, approval workflows, server-side validation and portfolio reporting.
+
+**Illustrative validation:** Submit complete and incomplete requests, exercise approval and rejection paths, verify the resulting demand state and check that repeated edits do not create duplicate approvals. Confirm that reporting reflects the intended records and respects access permissions.
+
+### 12 — Discovery and CMDB data quality
+
+**Challenge:** Infrastructure discovery can produce incomplete, duplicated or incorrectly classified configuration items, reducing confidence in the CMDB and its relationships.
+
+**Approach:** Supported ServiceNow Discovery and Service Mapping by troubleshooting schedules, patterns and MID Servers, and worked on resolving duplicate or misclassified configuration items. Also supported CI reconciliation, relationships and alignment with the Common Service Data Model. This summarizes hands-on support experience rather than claiming ownership of an entire discovery implementation or measured improvements.
+
+**Illustrative design:** For a synthetic server, inspect the discovery execution status and MID Server connectivity, then review identification and classification results before investigating pattern behavior. Compare incoming identifiers with existing CI records and examine Identification and Reconciliation Engine rules before attempting any duplicate remediation. Review relationships and dependent services before merging or retiring records through an approved process.
+
+**Skills:** ITOM Discovery, Service Mapping, MID Server troubleshooting, CMDB, CI identification and reconciliation, CSDM and data quality.
+
+**Illustrative validation:** In a controlled environment, discover the same synthetic host twice and verify that the intended CI is updated rather than duplicated. Check classification, key attributes and relationships; exercise a failed discovery scenario and confirm that the failure is diagnosable without exposing credentials or infrastructure details.
