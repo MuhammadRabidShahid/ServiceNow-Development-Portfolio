@@ -146,3 +146,28 @@ These summaries describe anonymized implementation experience. All examples are 
 **Skills:** ITOM Discovery, Service Mapping, MID Server troubleshooting, CMDB, CI identification and reconciliation, CSDM and data quality.
 
 **Illustrative validation:** In a controlled environment, discover the same synthetic host twice and verify that the intended CI is updated rather than duplicated. Check classification, key attributes and relationships; exercise a failed discovery scenario and confirm that the failure is diagnosable without exposing credentials or infrastructure details.
+
+
+### 13 — Conversational self-service with Virtual Agent
+
+**Challenge:** Routine service requests and information lookups can require users to navigate multiple forms or contact a support team.
+
+**Approach:** Created ServiceNow Virtual Agent topics connected to backend workflows for service requests and information retrieval. This describes topic configuration and workflow integration experience, not a claim of measured deflection or autonomous AI capabilities.
+
+**Illustrative design:** Build a generic service request topic that collects the minimum necessary inputs, validates them, invokes an authorized backend flow and returns a meaningful confirmation. Provide a fallback for unsupported requests and avoid exposing restricted record information through conversational responses.
+
+**Skills:** Virtual Agent, conversational topic design, Flow Designer, service catalog and workflow integration.
+
+**Illustrative validation:** Exercise a successful request, missing inputs, an unauthorized lookup and a backend failure using synthetic records. Confirm the conversation reports the actual outcome and does not create duplicate requests on retry.
+
+### 14 — Mobile field service workflow enhancements
+
+**Challenge:** Field technicians need practical mobile workflows to access work orders and capture asset information without unnecessary manual navigation.
+
+**Approach:** Enhanced field service mobile workflows for work orders, asset tracking and scanning using platform scripts, ACLs and Flow Designer. This summarizes implementation experience without claiming ownership of an entire mobile rollout or quantified operational improvements.
+
+**Illustrative design:** Configure a generic technician workflow that displays assigned work, accepts a scanned asset identifier, validates the corresponding record and routes the permitted update through server-side logic. Keep access restrictions independent of mobile screen visibility and provide a clear response when an identifier cannot be matched.
+
+**Skills:** Field Service Management, mobile workflow configuration, asset tracking, scanning, ACLs and Flow Designer.
+
+**Illustrative validation:** Use synthetic work orders and assets to test valid and invalid scans, unauthorized record access, repeated submissions and expected workflow updates. Verify that a failed lookup does not modify an unrelated asset.
