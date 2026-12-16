@@ -171,3 +171,28 @@ These summaries describe anonymized implementation experience. All examples are 
 **Skills:** Field Service Management, mobile workflow configuration, asset tracking, scanning, ACLs and Flow Designer.
 
 **Illustrative validation:** Use synthetic work orders and assets to test valid and invalid scans, unauthorized record access, repeated submissions and expected workflow updates. Verify that a failed lookup does not modify an unrelated asset.
+
+
+### 15 — Directory and endpoint inventory data integration
+
+**Challenge:** External directory and endpoint inventory sources need to be incorporated into ServiceNow without creating inconsistent records or overwriting authoritative data.
+
+**Approach:** Integrated LDAP/Active Directory and SCCM/MECM data using imports and transformations, and supported CI reconciliation and relationships. This describes hands-on integration experience, not ownership of the external systems or a quantified data-quality improvement.
+
+**Illustrative design:** Stage incoming records in an import set, map source attributes to the appropriate target fields, and validate identifiers before processing. For directory records, select a stable matching key and handle missing values explicitly. For configuration items, use an appropriate identification and reconciliation path rather than assuming a generic transform-map coalesce rule is sufficient. Keep credentials outside scripts and review source precedence before allowing updates.
+
+**Skills:** LDAP, Active Directory, SCCM/MECM, Import Sets, Transform Maps, data mapping and CMDB reconciliation.
+
+**Illustrative validation:** Import synthetic directory and inventory records twice, verify that matching records are updated rather than duplicated, check malformed input handling and confirm that an unauthorized source cannot overwrite protected attributes.
+
+### 16 — ITSM service lifecycle configuration
+
+**Challenge:** Service desk teams need consistent incident, problem, change and request processes, including routing, service commitments and notifications.
+
+**Approach:** Configured ITSM processes, catalog items, assignment rules, SLAs and notifications using platform scripting and automation. This summarizes configuration experience across service management processes without asserting a specific deployment outcome or measured service improvement.
+
+**Illustrative design:** Route a synthetic incident using category and service context, associate recurring incidents with a problem where appropriate, and manage proposed remediation through the applicable change process. Define SLA start, pause and stop conditions against the relevant task lifecycle. Keep request fulfillment distinct from incident restoration and configure notifications around meaningful events rather than every record update.
+
+**Skills:** Incident Management, Problem Management, Change Management, Request Management, Service Catalog, assignment rules, SLA configuration and notifications.
+
+**Illustrative validation:** Test routing with complete and incomplete inputs, verify SLA behavior through eligible state transitions, exercise a sample request fulfillment path and confirm notifications reach only intended recipients. Check that unrelated edits do not generate repeated notifications.
