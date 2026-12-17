@@ -196,3 +196,28 @@ These summaries describe anonymized implementation experience. All examples are 
 **Skills:** Incident Management, Problem Management, Change Management, Request Management, Service Catalog, assignment rules, SLA configuration and notifications.
 
 **Illustrative validation:** Test routing with complete and incomplete inputs, verify SLA behavior through eligible state transitions, exercise a sample request fulfillment path and confirm notifications reach only intended recipients. Check that unrelated edits do not generate repeated notifications.
+
+
+### 17 — Microsoft Teams collaboration for service operations
+
+**Challenge:** Service desk collaboration and approval decisions can become fragmented when communication occurs outside the service management interface.
+
+**Approach:** Worked with ServiceNow and Microsoft Teams integration capabilities involving initiating Teams conversations from incidents, approvals through Teams and recording caller chat in the service context. This describes the functionality worked on, without asserting ownership of the complete integration or a confirmed production rollout.
+
+**Illustrative design:** Provide an authorized incident user with a contextual collaboration action. Associate the conversation with the appropriate service record and keep approval decisions synchronized with the authoritative approval record. Define which conversation information may be retained, subject to organizational privacy and retention policies. Treat messaging failures separately from incident state changes.
+
+**Skills:** ITSM collaboration, Microsoft Teams integration, approval workflows, record context and integration troubleshooting.
+
+**Illustrative validation:** Use a synthetic incident and test identities to check conversation initiation, authorized approval and rejection, repeated responses and unavailable messaging services. Verify that unauthorized users cannot act on approvals and that conversation information is not associated with unrelated records.
+
+### 18 — Customer service case workflow configuration
+
+**Challenge:** Customer-facing support needs a consistent case lifecycle that distinguishes customer communication and case ownership from internal technical incident handling.
+
+**Approach:** Configured ServiceNow Customer Service Management processes and case workflows as part of broader service management configuration experience. This describes the documented area of hands-on work; the specific routing and validation design below is illustrative, not a claim of an implemented customer deployment.
+
+**Illustrative design:** Capture a synthetic customer inquiry as a case, validate the relevant customer relationship and route it to an appropriate support queue. Keep customer-visible communication separate from internal investigation notes. Where technical restoration is needed, associate an internal incident with the case while preserving independent lifecycle and access requirements. Define closure criteria and notification events explicitly.
+
+**Skills:** Customer Service Management, case workflows, assignment logic, notifications, reference relationships and access-aware configuration.
+
+**Illustrative validation:** Exercise case creation, reassignment, customer communication, escalation to internal support and closure with synthetic records. Check that users cannot access another customer's restricted cases, internal notes remain protected and repeated updates do not trigger unnecessary notifications.
