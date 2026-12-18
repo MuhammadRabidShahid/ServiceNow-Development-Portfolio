@@ -221,3 +221,28 @@ These summaries describe anonymized implementation experience. All examples are 
 **Skills:** Customer Service Management, case workflows, assignment logic, notifications, reference relationships and access-aware configuration.
 
 **Illustrative validation:** Exercise case creation, reassignment, customer communication, escalation to internal support and closure with synthetic records. Check that users cannot access another customer's restricted cases, internal notes remain protected and repeated updates do not trigger unnecessary notifications.
+
+
+### 19 — Maximum inherent risk aggregation across linked elements
+
+**Challenge:** An engagement linked to multiple risk elements needs an inherent risk rating derived from the highest applicable element rating, rather than an arbitrary related record.
+
+**Approach:** Implemented and tested a server-side solution using two Business Rules and a Script Include after exploring alternative automation approaches. Investigated the distinction between rating and tier values and traced a mapping lookup that initially returned no records. Successful testing was reported in development; production deployment is not asserted.
+
+**Illustrative design:** Centralize aggregation in a reusable server-side function. Resolve the linked elements, translate their ratings into an explicitly configured ordinal ranking, and select the maximum valid rank. Invoke recalculation from relevant relationship or scoring changes. Define the empty-set behavior with the business owner and avoid comparing display labels alphabetically.
+
+**Skills:** Business Rules, Script Includes, many-to-many relationships, rating mapping, server-side debugging and regression testing.
+
+**Illustrative validation:** Link synthetic elements with different ratings, change the highest rating, remove a relationship and test an unmapped value. Verify that the intended parent is recalculated and unrelated engagements are unchanged. These are proposed regression scenarios, not a record of executed tests.
+
+### 20 — Engagement contact selection and relationship configuration
+
+**Challenge:** Risk assessment users need to distinguish contacts associated with a third party from contacts relevant to a particular engagement, so that assessments can be directed to the intended person.
+
+**Approach:** Reviewed standard third-party and engagement contact capabilities against requirements for contact grouping and assessment assignment. Identified existing contact relationships as relevant to the requirements and worked on an engagement contact field change. Acceptance testing encountered a deployment dependency issue; final production availability is not asserted.
+
+**Illustrative design:** Model the organization-to-contact and engagement-to-contact relationships separately. Constrain a contact selector to eligible contacts associated with the relevant business context and validate the selection on the server. Do not assume that selecting a contact automatically grants access to assessment records or authorizes external communication.
+
+**Skills:** TPRM configuration, reference fields, relationship modeling, requirements analysis and acceptance testing.
+
+**Illustrative validation:** Create two synthetic organizations and engagements with distinct contacts. Verify that eligible contacts can be selected, unrelated contacts are excluded, and a changed engagement does not silently retain an invalid contact. Check authorization separately from reference filtering.
